@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareMitra — AI Elder Care Super App & APSSDC DPR Prototype</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            teal: '#0F766E',
+                            dark: '#115E59',
+                            light: '#CCFBF1',
+                            amber: '#D97706',
+                            amberLight: '#FEF3C7',
+                            bg: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .mobile-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .mobile-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .mobile-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .phone-frame {
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25), 0 0 0 10px #0f172a, 0 0 0 12px #334155;
+        }
+        @keyframes soft-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+        .animate-soft-pulse {
+            animation: soft-pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes mic-ring {
+            0% { transform: scale(1); opacity: 0.7; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+        .mic-pulse::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: #ef4444;
+            animation: mic-ring 1.2s ease-out infinite;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- ======================== TOP GLOBAL SWITCHER BAR ======================== -->
+    <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col xl:flex-row items-center justify-between gap-3">
+            <!-- Brand Identity -->
+            <div class="flex items-center gap-3 self-start xl:self-auto">
+                <div class="w-10 h-10 rounded-xl bg-[#0F766E] flex items-center justify-center shadow-lg shadow-teal-900/50">
+                    <i data-lucide="heart-handshake" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight">CareMitra</h1>
+                        <span class="text-[10px] uppercase tracking-wider font-bold bg-[#D97706]/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full">
+                            AI + APSSDC DPR
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Bengaluru Elder Care Pilot &bull; Swarna Andhra @ 2047 Corridor</p>
+                </div>
+            </div>
+
+            <!-- 6-Screen Interactive Navigation -->
+            <nav class="flex items-center gap-1.5 overflow-x-auto w-full xl:w-auto pb-1 xl:pb-0">
+                <button onclick="goToView(0)" class="top-nav-btn shrink-0 px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-[#0F766E] text-white shadow" data-view="0">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i> 1. Home & Booking
+                </button>
+                <button onclick="goToView(1)" class="top-nav-btn shrink-0 px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800" data-view="1">
+                    <i data-lucide="brain-circuit" class="w-3.5 h-3.5"></i> 2. AI Healthcare
+                </button>
+                <button onclick="goToView(2)" class="top-nav-btn shrink-0 px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800" data-view="2">
+                    <i data-lucide="pill" class="w-3.5 h-3.5"></i> 3. Parents-Alone
+                </button>
+                <button onclick="goToView(3)" class="top-nav-btn shrink-0 px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800" data-view="3">
+                    <i data-lucide="ambulance" class="w-3.5 h-3.5"></i> 4. Hospital & Reports
+                </button>
+                <button onclick="goToView(4)" class="top-nav-btn shrink-0 px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800" data-view="4">
+                    <i data-lucide="message-square-heart" class="w-3.5 h-3.5"></i> 5. AI Assistant
+                </button>
+                <button onclick="goToView(5)" class="top-nav-btn shrink-0 px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800" data-view="5">
+                    <i data-lucide="landmark" class="w-3.5 h-3.5"></i> 6. APSSDC DPR
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ======================== MAIN STAGE ======================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+
+        <!-- Persistent Step Header Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm">
+            <div class="flex items-center gap-3">
+                <span id="stepBadge" class="px-2.5 py-1 rounded-lg bg-teal-50 text-[#0F766E] border border-teal-200 text-xs font-extrabold">SCREEN 1 OF 6</span>
+                <span id="stepTitle" class="text-sm font-bold text-slate-900">CareMitra Home & Booking (Bengaluru Pilot)</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="prevView()" id="prevBtnTop" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-40">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Previous Screen
+                </button>
+                <button onclick="nextView()" id="nextBtnTop" class="px-3.5 py-1.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold flex items-center gap-1.5 transition">
+                    Next Screen <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ========== SCREEN 1: HOME & BOOKING (BENGALURU PILOT) ========== -->
+        <section id="view-0" class="app-view grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left: Mobile Super-App Frame -->
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="phone-frame bg-[#F8FAFC] rounded-[42px] overflow-hidden flex flex-col w-full max-w-[390px] h-[740px] relative">
+                    <!-- Status Bar -->
+                    <div class="bg-[#0F766E] text-white px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-medium shrink-0">
+                        <span>9:41</span>
+                        <div class="w-20 h-4 bg-slate-950 rounded-full mx-auto"></div>
+                        <div class="flex items-center gap-1.5">
+                            <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+                            <i data-lucide="battery-full" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <!-- Location Bar -->
+                    <div class="bg-[#0F766E] text-white px-4 pb-3 pt-1 flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-lg bg-teal-800/80 flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-amber-300"></i>
+                            </div>
+                            <div>
+                                <div class="text-[9px] text-teal-200 uppercase tracking-wider font-bold">Pilot Zone</div>
+                                <select id="homeLocationSelect" onchange="updatePilotZone(this.value)" class="bg-transparent text-white text-xs font-bold focus:outline-none cursor-pointer pr-1">
+                                    <option value="Marathahalli, Bengaluru" class="text-slate-900" selected>Marathahalli, Bengaluru</option>
+                                    <option value="Whitefield, Bengaluru" class="text-slate-900">Whitefield, Bengaluru</option>
+                                    <option value="Indiranagar, Bengaluru" class="text-slate-900">Indiranagar, Bengaluru</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button onclick="goToView(2)" class="bg-[#D97706] hover:bg-amber-600 text-white font-bold text-[10px] px-2.5 py-1.5 rounded-full flex items-center gap-1 shadow transition">
+                            <i data-lucide="siren" class="w-3.5 h-3.5"></i> SOS
+                        </button>
+                    </div>
+
+                    <!-- Scrollable Mobile Body -->
+                    <div class="flex-1 overflow-y-auto mobile-scroll p-4 space-y-4 pb-20">
+                        <!-- Warm South Indian Family Hero Card (SVG Illustration + Crisp Copy) -->
+                        <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#0F766E] via-teal-800 to-slate-900 p-4 text-white shadow-md">
+                            <div class="flex items-center gap-3">
+                                <!-- Inline SVG Warm Avatar Representation of South Indian Elderly Couple -->
+                                <div class="w-16 h-16 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                                    <svg viewBox="0 0 64 64" class="w-13 h-13">
+                                        <!-- Father -->
+                                        <circle cx="22" cy="24" r="10" fill="#D4A373"/>
+                                        <path d="M12 22c0-7 5-11 10-11s10 4 10 11c-3-2-7-3-10-3s-7 1-10 3z" fill="#E2E8F0"/>
+                                        <path d="M8 52c0-9 6-14 14-14s14 5 14 14" fill="#F8FAFC"/>
+                                        <!-- Mother -->
+                                        <circle cx="43" cy="26" r="9.5" fill="#D4A373"/>
+                                        <path d="M33 24c0-7 5-11 10-11s10 4 10 11c-3-2-7-3-10-3s-7 1-10 3z" fill="#CBD5E1"/>
+                                        <circle cx="43" cy="23" r="1.3" fill="#B91C1C"/>
+                                        <path d="M30 52c0-8.5 5.5-13.5 13-13.5s13 5 13 13.5" fill="#D97706"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5 mb-0.5">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-soft-pulse"></span>
+                                        <span class="text-[10px] font-bold text-emerald-300 uppercase tracking-wider">18 Caretakers Live</span>
+                                    </div>
+                                    <h2 class="text-sm font-extrabold leading-snug">Care for parents in <span id="pilotZoneLabel">Marathahalli</span></h2>
+                                    <p class="text-[10px] text-teal-100 mt-0.5">APSSDC-certified staff & AI health tracking.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Health Status Banner -->
+                        <button onclick="goToView(1)" class="w-full bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-center justify-between text-left hover:border-amber-400 transition">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-xl bg-amber-100 text-[#D97706] flex items-center justify-center shrink-0">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <div class="text-[11px] font-bold text-amber-900">AI Insight: Mild SpO2 Drift (-2%)</div>
+                                    <div class="text-[10px] text-amber-700">Tap to open AI Predictive Intelligence</div>
+                                </div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-amber-700"></i>
+                        </button>
+
+                        <!-- Quick Booking Services -->
+                        <div>
+                            <h3 class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Daily & Planned Bookings</h3>
+                            <div class="space-y-2.5">
+                                <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-xl bg-teal-50 text-[#0F766E] flex items-center justify-center shrink-0 font-extrabold text-sm">LD</div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-extrabold text-slate-900">Lakshmi Devi</span>
+                                            <span class="text-[10px] font-bold text-amber-600">★ 4.9</span>
+                                        </div>
+                                        <div class="text-[10px] font-semibold text-[#0F766E]">Junior Home Nurse • Vijayawada Hub</div>
+                                        <div class="text-[10px] text-slate-500">Telugu, Kannada, English • BLS Certified</div>
+                                    </div>
+                                    <button onclick="openBookingDrawer('Lakshmi Devi', '8-hr / 12-hr Shift', 1199)" class="px-3 py-1.5 rounded-xl bg-[#0F766E] text-white text-[10px] font-bold shrink-0">Book</button>
+                                </div>
+
+                                <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0 font-extrabold text-sm">KK</div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-extrabold text-slate-900">Kiran Kumar</span>
+                                            <span class="text-[10px] font-bold text-amber-600">★ 4.8</span>
+                                        </div>
+                                        <div class="text-[10px] font-semibold text-emerald-700">Daily Caretaker • Tirupati Hub</div>
+                                        <div class="text-[10px] text-slate-500">Telugu, Tamil, Kannada • Fall Safety</div>
+                                    </div>
+                                    <button onclick="openBookingDrawer('Kiran Kumar', 'Daily Check-in', 899)" class="px-3 py-1.5 rounded-xl bg-[#0F766E] text-white text-[10px] font-bold shrink-0">Book</button>
+                                </div>
+
+                                <div class="bg-white rounded-2xl p-3.5 border border-slate-200 shadow-sm flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-[#D97706] flex items-center justify-center shrink-0 font-extrabold text-sm">PP</div>
+                                    <div class="flex-1 min-w-0">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-extrabold text-slate-900">Padma Priya</span>
+                                            <span class="text-[10px] font-bold text-amber-600">★ 4.9</span>
+                                        </div>
+                                        <div class="text-[10px] font-semibold text-[#D97706]">Hospital Escort • Vizag Hub</div>
+                                        <div class="text-[10px] text-slate-500">Wheelchair & OPD Queue Management</div>
+                                    </div>
+                                    <button onclick="openBookingDrawer('Padma Priya', 'Hospital Escort', 699)" class="px-3 py-1.5 rounded-xl bg-[#D97706] text-white text-[10px] font-bold shrink-0">Escort</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phone Bottom Nav -->
+                    <div class="bg-white border-t border-slate-200 px-2 py-2 flex items-center justify-around absolute bottom-0 inset-x-0">
+                        <button onclick="goToView(0)" class="flex flex-col items-center gap-0.5 text-[#0F766E]"><i data-lucide="home" class="w-4 h-4"></i><span class="text-[9px] font-bold">Home</span></button>
+                        <button onclick="goToView(1)" class="flex flex-col items-center gap-0.5 text-slate-400"><i data-lucide="brain-circuit" class="w-4 h-4"></i><span class="text-[9px] font-bold">AI Health</span></button>
+                        <button onclick="goToView(2)" class="flex flex-col items-center gap-0.5 text-slate-400"><i data-lucide="pill" class="w-4 h-4"></i><span class="text-[9px] font-bold">Meds</span></button>
+                        <button onclick="goToView(3)" class="flex flex-col items-center gap-0.5 text-slate-400"><i data-lucide="ambulance" class="w-4 h-4"></i><span class="text-[9px] font-bold">Escort</span></button>
+                        <button onclick="goToView(4)" class="flex flex-col items-center gap-0.5 text-slate-400"><i data-lucide="message-square-heart" class="w-4 h-4"></i><span class="text-[9px] font-bold">AI Chat</span></button>
+                    </div>
+
+                    <!-- Interactive Booking Drawer -->
+                    <div id="bookingDrawer" class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-[2px] z-40 flex items-end">
+                        <div class="bg-white w-full rounded-t-3xl p-5 shadow-2xl space-y-3">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">APSSDC Verified Booking</span>
+                                    <h3 id="drawerCaretakerName" class="text-sm font-extrabold text-slate-900 mt-1">Lakshmi Devi</h3>
+                                </div>
+                                <button onclick="closeBookingDrawer()" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+                            </div>
+                            <div class="space-y-2 text-xs">
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-500 mb-1">Care Type</label>
+                                    <select id="drawerCareType" onchange="recalcDrawerPrice()" class="w-full border border-slate-200 rounded-xl px-3 py-2 font-semibold focus:outline-none focus:border-[#0F766E]">
+                                        <option value="Daily Check-in" data-price="899">Daily Check-in — ₹899</option>
+                                        <option value="8-hr / 12-hr Shift" data-price="1199">8-hr / 12-hr Shift — ₹1,199</option>
+                                        <option value="Hospital Escort" data-price="699">Hospital Escort — ₹699</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-500 mb-1">Date</label>
+                                        <input type="date" id="drawerDate" value="2026-12-20" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:border-[#0F766E]">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-500 mb-1">Time</label>
+                                        <input type="time" id="drawerTime" value="09:00" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:border-[#0F766E]">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[10px] font-bold text-slate-500 mb-1">Bengaluru Location</label>
+                                    <select id="drawerLocation" class="w-full border border-slate-200 rounded-xl px-3 py-2 font-semibold focus:outline-none focus:border-[#0F766E]">
+                                        <option>Marathahalli, Bengaluru</option>
+                                        <option>Whitefield, Bengaluru</option>
+                                        <option>Indiranagar, Bengaluru</option>
+                                        <option>HSR Layout, Bengaluru</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between bg-teal-50 p-3 rounded-xl border border-teal-100">
+                                <span class="text-xs font-semibold text-teal-900">Estimated Tariff</span>
+                                <span id="drawerPrice" class="text-sm font-extrabold text-[#0F766E]">₹1,199</span>
+                            </div>
+                            <button onclick="confirmBooking()" class="w-full py-3 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-bold text-xs shadow transition">
+                                Confirm Booking Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Context & Innovation Briefing -->
+            <div class="lg:col-span-7 space-y-5">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F766E] bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">
+                        Bengaluru Phase 1 Launch Cluster
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Hyperlocal Elder Care Backed by APSSDC Certified Talent</h2>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        CareMitra bridges two defining realities: elderly parents living alone in Bengaluru’s tech corridors (<strong>Marathahalli, Whitefield & Indiranagar</strong>) and educated, compassionate youth from <strong>Andhra Pradesh</strong> seeking dignified, high-income healthcare careers.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="text-xs font-bold text-slate-500">Marathahalli Pilot</div>
+                            <div class="text-xl font-extrabold text-[#0F766E] mt-1">150 Staff</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Initial 90-day cohort</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="text-xs font-bold text-slate-500">Shift Payout</div>
+                            <div class="text-xl font-extrabold text-[#D97706] mt-1">78% Direct</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Zero agency exploitation</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="text-xs font-bold text-slate-500">Caregiver Income</div>
+                            <div class="text-xl font-extrabold text-emerald-600 mt-1">₹22k–35k</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Per month + incentives</div>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-teal-50 to-amber-50/60 border border-teal-100 rounded-2xl p-4">
+                        <div class="text-[10px] font-bold uppercase tracking-wider text-[#0F766E] mb-1">Why Investors Back This Model</div>
+                        <p class="text-xs font-semibold text-slate-800 leading-relaxed">
+                            Unlike one-time gig marketplaces, elder care generates predictable recurring revenue. A single hospital escort or daily booking converts naturally into a high-retention monthly care subscription powered by AI health intelligence.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SCREEN 2: AI HEALTHCARE & PREDICTIVE INTELLIGENCE ========== -->
+        <section id="view-1" class="app-view hidden space-y-6">
+            <!-- Top AI Drift Alert Banner -->
+            <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-[#D97706] flex items-center justify-center shrink-0">
+                        <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm font-extrabold text-amber-900">Mild SpO2 Drift Detected</span>
+                            <span class="text-[10px] font-bold bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full">AI Early Warning</span>
+                        </div>
+                        <p class="text-xs text-amber-800 mt-0.5">SpO2 dipped <strong>-2% over the last 5 days</strong> (98% → 96%) alongside mild evening BP elevation. Recommend tele-consult or home nurse check.</p>
+                    </div>
+                </div>
+                <button onclick="goToView(4)" class="shrink-0 px-4 py-2 rounded-xl bg-[#D97706] hover:bg-amber-600 text-white text-xs font-bold shadow transition">
+                    Ask AI Assistant
+                </button>
+            </div>
+
+            <!-- 14-Day Trend Charts + 7-Day Risk Score -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: 14-Day Interactive SVG Trend Charts -->
+                <div class="lg:col-span-8 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                                <i data-lucide="activity" class="w-5 h-5 text-[#0F766E]"></i> 14-Day Vitals Trend & Anomaly Detection
+                            </h2>
+                            <p class="text-xs text-slate-500">Personalized baseline engine — auto-updated from Screen 3 Quick Vitals Logger</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+                            <button onclick="selectVitalChart('spo2')" class="vital-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F766E] text-white" data-metric="spo2">SpO2 %</button>
+                            <button onclick="selectVitalChart('bp')" class="vital-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600" data-metric="bp">BP (Sys)</button>
+                            <button onclick="selectVitalChart('sugar')" class="vital-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600" data-metric="sugar">Fasting Sugar</button>
+                        </div>
+                    </div>
+                    <div id="svgChartContainer" class="w-full h-56 bg-slate-50 rounded-2xl border border-slate-100 p-3 flex items-center justify-center">
+                        <!-- Pure SVG Chart injected dynamically -->
+                    </div>
+                    <div id="chartInsightBar" class="text-xs font-semibold text-slate-700 bg-teal-50/70 border border-teal-100 rounded-xl px-4 py-2.5">
+                        AI Baseline Note: Normal SpO2 range for Mrs. Lakshmi (68 yrs) is 97–99%. Last 5-day drift triggers preventive monitoring.
+                    </div>
+                </div>
+
+                <!-- Right: 7-Day AI Predictive Risk Panel -->
+                <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between space-y-4">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">7-Day Predictive Model</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-0.5">Readmission & Fall Risk</h3>
+                        <div class="mt-4 flex items-center justify-center">
+                            <div class="w-36 h-36 rounded-full border-[12px] border-amber-400 bg-amber-50 flex flex-col items-center justify-center">
+                                <span id="riskScoreValue" class="text-3xl font-extrabold text-amber-700">48</span>
+                                <span id="riskLevelBadge" class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 bg-amber-200 px-2 py-0.5 rounded-full mt-1">Moderate</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <div class="font-bold text-slate-800">Recommended Preventive Actions:</div>
+                        <div class="flex items-start gap-2 text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0F766E] shrink-0 mt-0.5"></i> Schedule junior nurse BP & SpO2 re-check tomorrow morning.</div>
+                        <div class="flex items-start gap-2 text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0F766E] shrink-0 mt-0.5"></i> Confirm adequate hydration & evening leg elevation.</div>
+                        <div class="flex items-start gap-2 text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#0F766E] shrink-0 mt-0.5"></i> Share 1-page AI Health Brief before cardiology OPD visit.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice-to-Clinical-Note Co-Pilot + Prescription OCR Guard -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Multilingual Voice-to-Clinical-Note -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                <i data-lucide="mic" class="w-5 h-5 text-[#0F766E]"></i> Voice-to-Clinical-Note Co-Pilot
+                            </h3>
+                            <p class="text-xs text-slate-500">Caretakers speak naturally in Telugu / English; AI structures it for doctors.</p>
+                        </div>
+                        <button id="voiceMicBtn" onclick="simulateVoiceToNote()" class="relative px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
+                            <i data-lucide="mic" class="w-4 h-4"></i> Simulate Speak
+                        </button>
+                    </div>
+                    <div id="voiceTranscriptBox" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs text-slate-600 italic">
+                        Click "Simulate Speak" to hear/transcribe a sample Telugu + English caregiver update...
+                    </div>
+                    <div id="clinicalSummaryCard" class="hidden bg-teal-50/70 border border-teal-200 rounded-2xl p-4 space-y-2 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="font-extrabold text-[#0F766E] uppercase tracking-wider text-[10px]">AI Structured Clinical Summary</span>
+                            <span id="clinicalTimestamp" class="text-[10px] text-slate-500 font-semibold">Today, 09:42 AM</span>
+                        </div>
+                        <ul class="space-y-1 text-slate-800">
+                            <li><strong>Medication:</strong> Morning doses administered on time (100% adherence).</li>
+                            <li><strong>Vitals Noted:</strong> BP 138/84 mmHg (mildly elevated vs baseline).</li>
+                            <li><strong>Symptoms:</strong> Slight knee stiffness reported post morning walk.</li>
+                            <li><strong>Action Flag:</strong> Recommend gentle warm compress & review at OPD.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Prescription OCR & Drug Interaction Guard -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                <i data-lucide="scan-line" class="w-5 h-5 text-[#D97706]"></i> Prescription OCR & Safety Guard
+                            </h3>
+                            <p class="text-xs text-slate-500">Extracts doses automatically & flags drug-timing interactions.</p>
+                        </div>
+                        <button onclick="runPrescriptionOCR()" class="px-4 py-2 rounded-full bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i> Scan Sample Rx
+                        </button>
+                    </div>
+                    <div id="ocrResultBox" class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-5 text-center text-xs text-slate-500">
+                        Click "Scan Sample Rx" to extract active medications and check interaction safety.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SCREEN 3: PARENTS-ALONE-AT-HOME (MEDICATION & SOS) ========== -->
+        <section id="view-2" class="app-view hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left: Daily Medication Checklist -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="pill" class="w-5 h-5 text-[#0F766E]"></i> Daily Medication Adherence
+                        </h2>
+                        <p class="text-xs text-slate-500">Synced live to working children in Bengaluru or abroad</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-bold text-slate-500">Voice Reminder:</span>
+                        <select id="voiceLangSelect" onchange="showGlobalToast('Voice reminders set to ' + this.value)" class="border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-[#0F766E] bg-teal-50 focus:outline-none">
+                            <option>Telugu</option>
+                            <option>Kannada</option>
+                            <option>Tamil</option>
+                            <option>Hindi</option>
+                            <option>English</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Adherence Progress Bar -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-bold">
+                        <span class="text-slate-700">Today's Adherence Score</span>
+                        <span id="adherencePctText" class="text-[#0F766E]">50% (2/4 Doses)</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="adherenceBar" class="h-full bg-[#0F766E] rounded-full transition-all duration-300" style="width: 50%"></div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Checklist -->
+                <div id="medChecklistFull" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Right: Quick Vitals Logger + 1-Tap SOS -->
+            <div class="lg:col-span-5 space-y-5">
+                <!-- Quick Vitals Logger (Updates Screen 2 Charts Live!) -->
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="heart-pulse" class="w-5 h-5 text-emerald-600"></i> Quick Vitals Logger
+                        </h3>
+                        <p class="text-xs text-slate-500">Logging here immediately updates Screen 2 AI trend charts & risk score.</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 mb-1">SpO2 (%)</label>
+                            <input type="number" id="inputSpo2" value="96" min="80" max="100" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#0F766E]">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 mb-1">BP (Systolic)</label>
+                            <input type="number" id="inputBP" value="138" min="80" max="220" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#0F766E]">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-500 mb-1">Fasting Sugar</label>
+                            <input type="number" id="inputSugar" value="126" min="60" max="350" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:border-[#0F766E]">
+                        </div>
+                    </div>
+                    <button onclick="logLiveVitals()" class="w-full py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold shadow transition">
+                        Log Vitals & Sync to AI Engine
+                    </button>
+                </div>
+
+                <!-- 1-Tap Emergency SOS & Tele-Consult -->
+                <div class="bg-gradient-to-br from-red-600 to-red-700 text-white rounded-3xl p-6 shadow-md space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center shrink-0">
+                            <i data-lucide="siren" class="w-6 h-6 text-white animate-soft-pulse"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base font-extrabold">1-Tap Emergency SOS</h3>
+                            <p class="text-xs text-red-100">Alerts nearest APSSDC nurse, family & 108 desk instantly.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button onclick="openSosModal('emergency')" class="py-2.5 rounded-xl bg-white text-red-700 font-extrabold text-xs hover:bg-red-50 transition shadow">
+                            Trigger SOS Now
+                        </button>
+                        <button onclick="openSosModal('teleconsult')" class="py-2.5 rounded-xl bg-red-800/80 border border-white/30 text-white font-bold text-xs hover:bg-red-800 transition">
+                            On-Call Doctor
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SCREEN 4: HOSPITAL ESCORT & REGULAR REPORTS ========== -->
+        <section id="view-3" class="app-view hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Live OPD Escort Timeline -->
+                <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#D97706] bg-amber-50 px-2.5 py-0.5 rounded-full">Live Visit Active</span>
+                        <h2 class="text-lg font-extrabold text-slate-900 mt-1">OPD Hospital Escort Timeline</h2>
+                        <p class="text-xs text-slate-500">Manipal Hospital, Whitefield • Escort: Padma Priya</p>
+                    </div>
+                    <div class="space-y-4 border-l-2 border-[#0F766E]/30 ml-3 pl-5 text-xs">
+                        <div class="relative">
+                            <span class="w-3 h-3 rounded-full bg-[#0F766E] absolute -left-[27px] top-0.5"></span>
+                            <div class="font-bold text-slate-900">1. Home Pickup & Wheelchair</div>
+                            <div class="text-slate-500">08:45 AM • Verified departure from Marathahalli</div>
+                        </div>
+                        <div class="relative">
+                            <span class="w-3 h-3 rounded-full bg-[#0F766E] absolute -left-[27px] top-0.5"></span>
+                            <div class="font-bold text-slate-900">2. OPD Check-in Complete</div>
+                            <div class="text-slate-500">09:20 AM • Token #14 • Cardiology Wing</div>
+                        </div>
+                        <div class="relative">
+                            <span class="w-3 h-3 rounded-full bg-emerald-500 absolute -left-[27px] top-0.5 animate-soft-pulse"></span>
+                            <div class="font-bold text-emerald-700">3. Doctor Consultation</div>
+                            <div class="text-slate-500">In progress • AI 1-Page Brief shared with doctor</div>
+                        </div>
+                        <div class="relative">
+                            <span class="w-3 h-3 rounded-full bg-slate-300 absolute -left-[27px] top-0.5"></span>
+                            <div class="font-semibold text-slate-400">4. AI Summary Generated & Drop Home</div>
+                            <div class="text-slate-400">Pending prescription OCR upload</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: AI 1-Page Longitudinal Health Brief -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-900">AI 1-Page Longitudinal Health Brief</h3>
+                            <p class="text-xs text-slate-500">Ready-to-print 30-day clinical summary for Mrs. Lakshmi Rao (68 yrs)</p>
+                        </div>
+                        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
+                            <i data-lucide="printer" class="w-4 h-4"></i> Print / Save PDF
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+                            <div class="text-slate-500">30-Day Avg BP</div>
+                            <div class="text-base font-extrabold text-slate-900 mt-0.5">132/82 mmHg</div>
+                        </div>
+                        <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200">
+                            <div class="text-slate-500">Avg SpO2 / Sugar</div>
+                            <div class="text-base font-extrabold text-slate-900 mt-0.5">97% / 118 mg/dL</div>
+                        </div>
+                        <div class="bg-red-50 rounded-2xl p-3 border border-red-200">
+                            <div class="text-red-600 font-semibold">Known Allergies</div>
+                            <div class="text-base font-extrabold text-red-800 mt-0.5">Sulfa Drugs</div>
+                        </div>
+                    </div>
+                    <div class="text-xs text-slate-700 bg-teal-50/60 border border-teal-100 rounded-2xl p-4 space-y-1">
+                        <div class="font-bold text-[#0F766E]">Active Medications & Recent Trend</div>
+                        <p>Telmisartan 40mg (Morning), Thyronorm 50mcg (Empty stomach), Metformin 500mg (Afternoon), Calcium + Vit D3 (Dinner — 4hr gap from Thyroid tab verified by AI Guard).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Automated Weekly / Monthly Family Reports -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-[#0F766E]">Weekly Family Digest</div>
+                        <div class="text-sm font-extrabold text-slate-900 mt-0.5">Dec 11 – Dec 17, 2026</div>
+                        <div class="text-[11px] text-slate-500">Auto-sent via WhatsApp & Email</div>
+                    </div>
+                    <button onclick="showGlobalToast('Weekly digest PDF sent to family!')" class="p-2.5 rounded-xl bg-teal-50 text-[#0F766E] hover:bg-teal-100"><i data-lucide="download" class="w-4 h-4"></i></button>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-emerald-700">Monthly Vitals Summary</div>
+                        <div class="text-sm font-extrabold text-slate-900 mt-0.5">November 2026 Report</div>
+                        <div class="text-[11px] text-slate-500">96% Medication Adherence</div>
+                    </div>
+                    <button onclick="showGlobalToast('November report downloaded!')" class="p-2.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100"><i data-lucide="download" class="w-4 h-4"></i></button>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-[#D97706]">NRI / Remote Child Alert</div>
+                        <div class="text-sm font-extrabold text-slate-900 mt-0.5">Real-Time Sync Active</div>
+                        <div class="text-[11px] text-slate-500">USA / UK / Bengaluru timezone aware</div>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Live</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SCREEN 5: INTERACTIVE AI CARE ASSISTANT (GEMINI CHAT) ========== -->
+        <section id="view-4" class="app-view hidden max-w-4xl w-full mx-auto bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-[620px]">
+            <div class="bg-[#0F766E] text-white px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold">CareMitra AI Health Assistant</h2>
+                        <p class="text-[11px] text-teal-100">Powered by Gemini &bull; Clear medical guidance framing (not a replacement for a doctor)</p>
+                    </div>
+                </div>
+                <span class="text-[10px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2.5 py-1 rounded-full">Online</span>
+            </div>
+
+            <!-- Quick Prompt Chips -->
+            <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2 overflow-x-auto shrink-0">
+                <button onclick="sendQuickPrompt('What does rising fasting sugar mean?')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-[#0F766E] text-xs font-semibold text-slate-700 transition">What does rising fasting sugar mean?</button>
+                <button onclick="sendQuickPrompt('Prepare checklist for cardiology visit')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-[#0F766E] text-xs font-semibold text-slate-700 transition">Prepare checklist for cardiology visit</button>
+                <button onclick="sendQuickPrompt('How to handle mild dizziness?')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-slate-200 hover:border-[#0F766E] text-xs font-semibold text-slate-700 transition">How to handle mild dizziness?</button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div id="aiChatMessages" class="flex-1 overflow-y-auto p-5 space-y-4 mobile-scroll">
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-full bg-teal-100 text-[#0F766E] flex items-center justify-center shrink-0"><i data-lucide="bot" class="w-4 h-4"></i></div>
+                    <div class="bg-slate-100 rounded-2xl rounded-tl-none px-4 py-3 text-xs text-slate-800 max-w-xl leading-relaxed">
+                        Namaskaram! I am the <strong>CareMitra AI Care Assistant</strong>. Ask me about vitals trends, preparing for an OPD visit, medication timing, or home care tips for elderly parents in Bengaluru.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <form onsubmit="handleAiChatSubmit(event)" class="p-4 border-t border-slate-200 bg-white flex items-center gap-2 shrink-0">
+                <input id="aiChatInput" type="text" placeholder="Type a health or elder-care question..." class="flex-1 border border-slate-200 rounded-xl px-4 py-2.5 text-xs focus:outline-none focus:border-[#0F766E]">
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white text-xs font-bold flex items-center gap-1.5 transition">
+                    Send <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                </button>
+            </form>
+        </section>
+
+        <!-- ========== SCREEN 6: APSSDC DPR & EXECUTIVE IMPACT DASHBOARD ========== -->
+        <section id="view-5" class="app-view hidden space-y-6">
+            <!-- Executive Banner -->
+            <div class="bg-gradient-to-r from-[#0F766E] via-teal-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/30 text-amber-200 px-3 py-1 rounded-full text-xs font-bold">
+                        <i data-lucide="landmark" class="w-3.5 h-3.5"></i> Swarna Andhra @ 2047 &bull; Executive DPR Briefing
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Andhra Pradesh → Bengaluru Skilled Elder Care Corridor</h2>
+                    <p class="text-sm text-teal-100 leading-relaxed">
+                        Operationalizing the Hon’ble CM’s vision for youth employment and skill-to-startup synergy: turning trained AP youth into AI-empowered geriatric care professionals serving India’s booming Silver Economy.
+                    </p>
+                </div>
+                <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-4 min-w-[220px]">
+                    <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold">Executive Governance</div>
+                    <div class="text-lg font-extrabold mt-0.5">APSSDC × CareMitra</div>
+                    <div class="text-xs text-emerald-300 mt-1">100% Audit-Ready Metrics</div>
+                </div>
+            </div>
+
+            <!-- 4 Executive KPI Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Youth Certified & Placed</div>
+                    <div class="text-3xl font-extrabold text-[#0F766E] mt-1">2,000+</div>
+                    <div class="text-xs text-emerald-600 font-semibold mt-1">Anantapur, Guntur, Tirupati, Vizag</div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Avg Monthly Earnings</div>
+                    <div class="text-3xl font-extrabold text-[#D97706] mt-1">₹26,500</div>
+                    <div class="text-xs text-slate-500 mt-1">Range: ₹22k–35k + incentives</div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold text-slate-500 uppercase">Elderly Households</div>
+                    <div class="text-3xl font-extrabold text-slate-900 mt-1">3,400+</div>
+                    <div class="text-xs text-slate-500 mt-1">Year-1 Bengaluru target</div>
+                </div>
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold text-slate-500 uppercase">AI Clinical Compliance</div>
+                    <div class="text-3xl font-extrabold text-emerald-600 mt-1">96.4%</div>
+                    <div class="text-xs text-slate-500 mt-1">Verified meds & vitals logging</div>
+                </div>
+            </div>
+
+            <!-- 3 Core Partnership Pillars -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-teal-50 text-[#0F766E] flex items-center justify-center font-extrabold">01</div>
+                    <h3 class="text-base font-extrabold text-slate-900">Co-Branded Certification Cohort</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Joint APSSDC–CareMitra geriatric & home-nursing curriculum aligned with HSSC norms across Anantapur, Guntur, Tirupati & Visakhapatnam pilot districts.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-[#D97706] flex items-center justify-center font-extrabold">02</div>
+                    <h3 class="text-base font-extrabold text-slate-900">AP → Bengaluru Pipeline</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Direct onboarding & safe relocation pipeline placing certified batches straight into high-demand Marathahalli, Whitefield & East Bengaluru households.</p>
+                </div>
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-extrabold">03</div>
+                    <h3 class="text-base font-extrabold text-slate-900">Joint Real-Time Impact Dashboard</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Audit-ready government command view tracking placement rate, retention, monthly earnings, and elderly households served.</p>
+                </div>
+            </div>
+
+            <!-- District Cohort Chart + Unit Economics Roadmap -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-base font-extrabold text-slate-900">AP District Training Cohorts (Year 1 Capacity)</h3>
+                    <div class="space-y-3 text-xs">
+                        <div>
+                            <div class="flex justify-between font-bold mb-1"><span>Visakhapatnam Hub</span><span class="text-[#0F766E]">600 youth</span></div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full"><div class="h-full bg-[#0F766E] rounded-full" style="width: 90%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold mb-1"><span>Guntur Hub</span><span class="text-[#0F766E]">550 youth</span></div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full"><div class="h-full bg-[#0F766E] rounded-full" style="width: 82%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold mb-1"><span>Tirupati Hub</span><span class="text-[#0F766E]">500 youth</span></div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full"><div class="h-full bg-teal-600 rounded-full" style="width: 75%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-bold mb-1"><span>Anantapur Hub</span><span class="text-[#0F766E]">350 youth</span></div>
+                            <div class="w-full h-2.5 bg-slate-100 rounded-full"><div class="h-full bg-[#D97706] rounded-full" style="width: 55%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-base font-extrabold text-slate-900">Pilot Rollout Roadmap & Unit Economics</h3>
+                    <div class="space-y-2.5 text-xs">
+                        <div class="p-3 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-between">
+                            <div><strong class="text-[#0F766E]">Phase 1 (Q1–Q2):</strong> Marathahalli & East Bengaluru Pilot</div>
+                            <span class="font-bold text-slate-700">150 Staff</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                            <div><strong class="text-slate-900">Phase 2 (Q3–Q4):</strong> Full Bengaluru & Hyderabad Expansion</div>
+                            <span class="font-bold text-slate-700">1,200 Staff</span>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between">
+                            <div><strong class="text-[#D97706]">Phase 3 (Year 2+):</strong> Global Corridor (UK / Middle East)</div>
+                            <span class="font-bold text-slate-700">5,000+ Staff</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Persistent Navigation Controls -->
+        <footer class="bg-slate-900 text-white rounded-2xl p-4 flex items-center justify-between mt-auto">
+            <button onclick="prevView()" id="prevBtnBottom" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5 transition disabled:opacity-40">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Previous Screen
+            </button>
+            <div id="bottomStepIndicator" class="text-xs font-bold text-amber-300">Screen 1 of 6</div>
+            <button onclick="nextView()" id="nextBtnBottom" class="px-4 py-2 rounded-xl bg-[#0F766E] hover:bg-teal-600 text-xs font-bold flex items-center gap-1.5 transition">
+                Next Screen <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </footer>
+    </main>
+
+    <!-- SOS / Tele-Consult Modal -->
+    <div id="sosModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-start justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div id="sosModalIcon" class="w-10 h-10 rounded-xl bg-red-100 text-red-600 flex items-center justify-center">
+                        <i data-lucide="siren" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 id="sosModalTitle" class="text-base font-extrabold text-slate-900">Emergency SOS Activated</h3>
+                        <p class="text-xs text-slate-500">CareMitra 24×7 Clinical Desk</p>
+                    </div>
+                </div>
+                <button onclick="closeSosModal()" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <p id="sosModalBody" class="text-xs text-slate-600 leading-relaxed"></p>
+            <button onclick="closeSosModal()" class="w-full py-2.5 rounded-xl bg-[#0F766E] text-white text-xs font-bold">Acknowledge & Close</button>
+        </div>
+    </div>
+
+    <!-- Global Toast Notification -->
+    <div id="globalToast" class="hidden fixed bottom-6 right-6 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-2xl z-50 flex items-center gap-2 border border-slate-700">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="globalToastText">Updated!</span>
+    </div>
+
+    <script>
+        const screenTitles = [
+            "CareMitra Home & Booking (Bengaluru Pilot)",
+            "AI Healthcare & Predictive Intelligence",
+            "Parents-Alone-at-Home (Medication & SOS)",
+            "Hospital Escort & Regular Reports",
+            "Interactive AI Care Assistant (Live Chat)",
+            "APSSDC DPR & Executive Impact Dashboard"
+        ];
+
+        let currentView = 0;
+        let currentMetric = 'spo2';
+
+        // 14-day live vitals arrays (updated directly from Screen 3 Quick Vitals Logger!)
+        const vitalsData = {
+            spo2: [98, 98, 98, 97, 98, 98, 97, 98, 97, 97, 96, 96, 96, 96],
+            bp:   [124, 126, 124, 128, 126, 130, 128, 132, 130, 134, 136, 136, 138, 138],
+            sugar:[108, 110, 112, 110, 114, 115, 112, 118, 116, 120, 122, 124, 124, 126]
+        };
+
+        // Screen 3 Medication State
+        const meds = [
+            { id: 1, name: "Thyronorm 50mcg", timing: "07:00 AM • Empty Stomach", note: "Keep 4-hr gap from Calcium", taken: true },
+            { id: 2, name: "Telmisartan 40mg", timing: "08:30 AM • After Breakfast", note: "Blood Pressure", taken: true },
+            { id: 3, name: "Metformin 500mg", timing: "02:00 PM • After Lunch", note: "Blood Sugar", taken: false },
+            { id: 4, name: "Calcium + Vit D3", timing: "08:30 PM • After Dinner", note: "Safe spacing verified", taken: false }
+        ];
+
+        window.onload = function () {
+            lucide.createIcons();
+            renderVitalChart('spo2');
+            renderMedsFull();
+        };
+
+        function goToView(index) {
+            currentView = index;
+            document.querySelectorAll('.app-view').forEach((el, i) => {
+                el.classList.toggle('hidden', i !== index);
+            });
+            document.querySelectorAll('.top-nav-btn').forEach((btn, i) => {
+                btn.className = i === index
+                    ? 'top-nav-btn shrink-0 px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-[#0F766E] text-white shadow'
+                    : 'top-nav-btn shrink-0 px-3 py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-800';
+            });
+            document.getElementById('stepBadge').textContent = `SCREEN ${index + 1} OF 6`;
+            document.getElementById('stepTitle').textContent = screenTitles[index];
+            document.getElementById('bottomStepIndicator').textContent = `Screen ${index + 1} of 6`;
+            const isFirst = index === 0;
+            const isLast = index === 5;
+            document.getElementById('prevBtnTop').disabled = isFirst;
+            document.getElementById('prevBtnBottom').disabled = isFirst;
+            document.getElementById('nextBtnTop').disabled = isLast;
+            document.getElementById('nextBtnBottom').disabled = isLast;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function nextView() { if (currentView < 5) goToView(currentView + 1); }
+        function prevView() { if (currentView > 0) goToView(currentView - 1); }
+
+        function updatePilotZone(loc) {
+            document.getElementById('pilotZoneLabel').textContent = loc.split(',')[0];
+            showGlobalToast('Pilot zone set to ' + loc.split(',')[0]);
+        }
+
+        // Booking Drawer Controls
+        function openBookingDrawer(name, careType, price) {
+            document.getElementById('drawerCaretakerName').textContent = name;
+            document.getElementById('drawerCareType').value = careType;
+            document.getElementById('drawerPrice').textContent = '₹' + price.toLocaleString();
+            document.getElementById('bookingDrawer').classList.remove('hidden');
+        }
+        function closeBookingDrawer() {
+            document.getElementById('bookingDrawer').classList.add('hidden');
+        }
+        function recalcDrawerPrice() {
+            const sel = document.getElementById('drawerCareType');
+            const p = sel.options[sel.selectedIndex].dataset.price;
+            document.getElementById('drawerPrice').textContent = '₹' + parseInt(p).toLocaleString();
+        }
+        function confirmBooking() {
+            const name = document.getElementById('drawerCaretakerName').textContent;
+            const type = document.getElementById('drawerCareType').value;
+            const loc = document.getElementById('drawerLocation').value.split(',')[0];
+            closeBookingDrawer();
+            showGlobalToast(`Booked ${name} (${type}) in ${loc}!`);
+        }
+
+        // Pure SVG 14-Day Trend Chart
+        function selectVitalChart(metric) {
+            currentMetric = metric;
+            document.querySelectorAll('.vital-tab').forEach(btn => {
+                btn.className = btn.dataset.metric === metric
+                    ? 'vital-tab px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0F766E] text-white'
+                    : 'vital-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600';
+            });
+            renderVitalChart(metric);
+        }
+
+        function renderVitalChart(metric) {
+            const arr = vitalsData[metric];
+            const min = Math.min(...arr) - 2;
+            const max = Math.max(...arr) + 2;
+            const w = 640, h = 180, pad = 28;
+            const pts = arr.map((v, i) => {
+                const x = pad + (i * (w - pad * 2)) / (arr.length - 1);
+                const y = h - pad - ((v - min) * (h - pad * 2)) / (max - min || 1);
+                return { x, y, v };
+            });
+            const polyline = pts.map(p => `${p.x},${p.y}`).join(' ');
+            const strokeColor = metric === 'spo2' ? '#D97706' : metric === 'bp' ? '#0F766E' : '#2563EB';
+            const dots = pts.map((p, idx) =>
+                `<circle cx="${p.x}" cy="${p.y}" r="${idx === pts.length - 1 ? 5 : 3}" fill="${strokeColor}" />`
+            ).join('');
+            const labels = pts.filter((_, i) => i % 2 === 0 || i === pts.length - 1).map(p =>
+                `<text x="${p.x}" y="${p.y - 9}" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">${p.v}</text>`
+            ).join('');
+
+            document.getElementById('svgChartContainer').innerHTML = `
+                <svg viewBox="0 0 ${w} ${h}" class="w-full h-full">
+                    <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#cbd5e1" stroke-width="1"/>
+                    <polyline fill="none" stroke="${strokeColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${polyline}"/>
+                    ${dots}
+                    ${labels}
+                    <text x="${pad}" y="${h - 6}" font-size="10" fill="#64748b">Day 1</text>
+                    <text x="${w / 2}" y="${h - 6}" font-size="10" fill="#64748b" text-anchor="middle">Day 7</text>
+                    <text x="${w - pad}" y="${h - 6}" font-size="10" fill="#64748b" text-anchor="end">Today (Day 14)</text>
+                </svg>
+            `;
+
+            const noteMap = {
+                spo2: `AI Baseline Note: SpO2 dipped from ${arr[0]}% to ${arr[arr.length - 1]}% over 14 days. Recommend tele-consult or home nurse check.`,
+                bp: `AI Baseline Note: Systolic BP shifted from ${arr[0]} to ${arr[arr.length - 1]} mmHg. Monitor salt intake & evening rest.`,
+                sugar: `AI Baseline Note: Fasting blood sugar trended from ${arr[0]} to ${arr[arr.length - 1]} mg/dL. Review diet at next OPD visit.`
+            };
+            document.getElementById('chartInsightBar').textContent = noteMap[metric];
+        }
+
+        // Multilingual Voice-to-Clinical-Note Simulation
+        function simulateVoiceToNote() {
+            const btn = document.getElementById('voiceMicBtn');
+            btn.classList.add('mic-pulse');
+            document.getElementById('voiceTranscriptBox').textContent = 'Listening (Telugu/English)... "Amma took morning tablets, BP 138/84, slight knee stiffness after walking."';
+            setTimeout(() => {
+                btn.classList.remove('mic-pulse');
+                document.getElementById('clinicalTimestamp').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                document.getElementById('clinicalSummaryCard').classList.remove('hidden');
+                showGlobalToast('Voice note structured into clinical summary!');
+            }, 900);
+        }
+
+        // Prescription OCR & Interaction Guard Simulation
+        function runPrescriptionOCR() {
+            document.getElementById('ocrResultBox').className = 'bg-white border border-slate-200 rounded-2xl p-4 text-left space-y-2.5 text-xs';
+            document.getElementById('ocrResultBox').innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-[#0F766E]">Extracted 3 Medications</span>
+                    <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">OCR 99.1% Match</span>
+                </div>
+                <div class="grid grid-cols-1 gap-1.5 text-slate-700">
+                    <div>• <strong>Thyronorm 50mcg</strong> — 07:00 AM (Empty stomach)</div>
+                    <div>• <strong>Telmisartan 40mg</strong> — 08:30 AM (After breakfast)</div>
+                    <div>• <strong>Calcium + Vit D3</strong> — 08:30 PM (After dinner)</div>
+                </div>
+                <div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-2.5 font-semibold flex items-start gap-2">
+                    <i data-lucide="alert-triangle" class="w-4 h-4 text-[#D97706] shrink-0 mt-0.5"></i>
+                    <span>Smart Safety Alert: Check calcium & thyroid tablet spacing — keep at least a 4-hour gap.</span>
+                </div>
+            `;
+            lucide.createIcons();
+            showGlobalToast('Prescription scanned & interaction checked!');
+        }
+
+        // Screen 3 Medication Checklist
+        function renderMedsFull() {
+            const done = meds.filter(m => m.taken).length;
+            const pct = Math.round((done / meds.length) * 100);
+            document.getElementById('adherencePctText').textContent = `${pct}% (${done}/${meds.length} Doses)`;
+            document.getElementById('adherenceBar').style.width = pct + '%';
+            document.getElementById('medChecklistFull').innerHTML = meds.map(m => `
+                <label class="flex items-center justify-between p-3.5 rounded-2xl border cursor-pointer transition ${m.taken ? 'bg-emerald-50/70 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+                    <div class="flex items-center gap-3">
+                        <input type="checkbox" ${m.taken ? 'checked' : ''} onchange="toggleMedFull(${m.id})" class="w-4 h-4 accent-[#0F766E] rounded">
+                        <div>
+                            <div class="text-xs font-extrabold ${m.taken ? 'line-through text-slate-500' : 'text-slate-900'}">${m.name}</div>
+                            <div class="text-[11px] text-slate-500">${m.timing} • ${m.note}</div>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-bold px-2.5 py-1 rounded-full ${m.taken ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${m.taken ? 'Taken' : 'Due'}</span>
+                </label>
+            `).join('');
+        }
+        function toggleMedFull(id) {
+            const m = meds.find(x => x.id === id);
+            if (m) m.taken = !m.taken;
+            renderMedsFull();
+        }
+
+        // Quick Vitals Logger -> Updates Screen 2 Live
+        function logLiveVitals() {
+            const s = parseInt(document.getElementById('inputSpo2').value) || 96;
+            const bp = parseInt(document.getElementById('inputBP').value) || 138;
+            const sg = parseInt(document.getElementById('inputSugar').value) || 126;
+
+            vitalsData.spo2[vitalsData.spo2.length - 1] = s;
+            vitalsData.bp[vitalsData.bp.length - 1] = bp;
+            vitalsData.sugar[vitalsData.sugar.length - 1] = sg;
+
+            // Recalculate Risk Score dynamically
+            let risk = 22;
+            if (s < 97) risk += 18;
+            if (s < 94) risk += 25;
+            if (bp > 135) risk += 10;
+            if (sg > 125) risk += 8;
+            risk = Math.min(95, risk);
+            document.getElementById('riskScoreValue').textContent = risk;
+            const badge = document.getElementById('riskLevelBadge');
+            badge.textContent = risk >= 65 ? 'High' : risk >= 40 ? 'Moderate' : 'Low';
+
+            renderVitalChart(currentMetric);
+            showGlobalToast(`Logged SpO2 ${s}%, BP ${bp}, Sugar ${sg} — AI charts updated!`);
+        }
+
+        // SOS Modal
+        function openSosModal(mode) {
+            document.getElementById('sosModal').classList.remove('hidden');
+            if (mode === 'emergency') {
+                document.getElementById('sosModalTitle').textContent = 'Emergency SOS Triggered';
+                document.getElementById('sosModalBody').textContent = 'Nearest APSSDC-certified nurse (Lakshmi Devi, 1.2 km away), family contacts, and the 108 emergency desk have been alerted with live GPS coordinates.';
+            } else {
+                document.getElementById('sosModalTitle').textContent = 'On-Call Doctor Connected';
+                document.getElementById('sosModalBody').textContent = 'Dr. Raghavendra (Geriatric Specialist) has been booked for an immediate 15-minute video tele-consult. Your 14-day AI vitals trend has been shared securely.';
+            }
+        }
+        function closeSosModal() { document.getElementById('sosModal').classList.add('hidden'); }
+
+        // Screen 5 AI Care Assistant (Gemini API with graceful fallback)
+        function sendQuickPrompt(text) {
+            document.getElementById('aiChatInput').value = text;
+            handleAiChatSubmit(new Event('submit'));
+        }
+
+        async function handleAiChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('aiChatInput');
+            const query = input.value.trim();
+            if (!query) return;
+            input.value = '';
+            appendChatBubble('user', query);
+
+            const loadingId = appendChatBubble('bot', 'Analyzing with CareMitra AI Health engine...');
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: query }] }],
+                        systemInstruction: {
+                            parts: [{ text: "You are CareMitra AI, a warm, concise geriatric elder-care assistant for South Indian families. Give clear, structured guidance with a brief note to consult a licensed doctor for diagnosis or emergencies." }]
+                        }
+                    })
+                });
+                const data = await response.json();
+                const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || getLocalAiFallback(query);
+                document.getElementById(loadingId).textContent = reply;
+            } catch (err) {
+                document.getElementById(loadingId).textContent = getLocalAiFallback(query);
+            }
+        }
+
+        function getLocalAiFallback(q) {
+            const ql = q.toLowerCase();
+            if (ql.includes('sugar')) return 'Rising fasting blood sugar (above 120–125 mg/dL over several days) can reflect late dinners, mild stress, missed medication, or insulin resistance. Keep logging daily readings and share the 14-day CareMitra chart with your physician.';
+            if (ql.includes('cardiology')) return 'Cardiology Visit Checklist: (1) Carry the CareMitra 1-Page Health Brief, (2) Bring current BP/SpO2 trend chart & all tablet strips, (3) Note symptoms like breathlessness or knee swelling, (4) List questions on dosage timing.';
+            if (ql.includes('dizziness')) return 'For mild dizziness: Have them sit or lie down immediately, offer a glass of water, and check BP and blood sugar. If dizziness persists or comes with chest pain, slurred speech, or fainting, tap Emergency SOS right away.';
+            return 'Thank you for asking. Continue tracking daily vitals in CareMitra and consult your doctor for personalized clinical decisions. Use the 1-Page Health Brief before your next OPD visit.';
+        }
+
+        function appendChatBubble(role, text) {
+            const box = document.getElementById('aiChatMessages');
+            const id = 'msg-' + Math.random().toString(36).slice(2, 8);
+            const div = document.createElement('div');
+            div.className = role === 'user' ? 'flex justify-end' : 'flex items-start gap-3';
+            if (role === 'user') {
+                div.innerHTML = `<div class="bg-[#0F766E] text-white rounded-2xl rounded-tr-none px-4 py-2.5 text-xs max-w-md">${text}</div>`;
+            } else {
+                div.innerHTML = `<div class="w-8 h-8 rounded-full bg-teal-100 text-[#0F766E] flex items-center justify-center shrink-0"><i data-lucide="bot" class="w-4 h-4"></i></div><div id="${id}" class="bg-slate-100 rounded-2xl rounded-tl-none px-4 py-3 text-xs text-slate-800 max-w-xl leading-relaxed">${text}</div>`;
+            }
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+            lucide.createIcons();
+            return id;
+        }
+
+        function showGlobalToast(msg) {
+            const t = document.getElementById('globalToast');
+            document.getElementById('globalToastText').textContent = msg;
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 2800);
+        }
+    </script>
+</body>
+</html>
